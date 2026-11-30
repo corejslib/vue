@@ -134,11 +134,13 @@ export default class {
             this.#token = null;
 
             if ( globalThis.Telegram.WebApp.initData ) {
-                this.#token = encodeURIComponent( "telegram:" +
+                this.#token = encodeURIComponent(
+                    "telegram:" +
                         JSON.stringify( {
                             "telegram_bot_id": this.bot.id,
                             "telegram_webapp_init_data": globalThis.Telegram.WebApp.initData,
-                        } ) );
+                        } )
+                );
             }
         }
 
