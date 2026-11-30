@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.10.15 (2026-11-30)
+
+**Other changes**:
+
+- chore: lint (● [03764b7](https://github.com/corejslib/vue/commit/03764b7); 👬 zdm)
+
+Compare with the previous release: [v7.10.14...v7.10.15](https://github.com/corejslib/vue/compare/v7.10.14...v7.10.15)
+
 ### v7.10.14 (2026-11-23)
 
 **Bug fixes**:
