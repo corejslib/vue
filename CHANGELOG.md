@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.10.16 (2026-12-10)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: simplify theme event initialization (● [1646d6a](https://github.com/corejslib/vue/commit/1646d6a); 👬 zdm)
+
+Compare with the previous release: [v7.10.15...v7.10.16](https://github.com/corejslib/vue/compare/v7.10.15...v7.10.16)
+
 ### v7.10.15 (2026-11-30)
 
 **Other changes**:
