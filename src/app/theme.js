@@ -12,7 +12,7 @@ const DEFAULT_THEME = {
 
 export default class Theme {
     #app;
-    #events = new Events( { "maxListeners": Infinity } );
+    #events = new Events();
     #reactive = reactive( {
         "deviceDarkMode": null,
         "darkMode": null,
