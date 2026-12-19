@@ -16,6 +16,12 @@
     title: { type: string }
     titleIcon: { type: ["null", string] }
 
+    darkMode:
+      anyOf:
+        - const: auto
+        - type: boolean
+    theme: { type: ["null", object] }
+
     locales: { type: array, items: { type: string, format: locale }, uniqueItems: true }
     defaultLocale:
       anyOf:
@@ -32,4 +38,4 @@
       additionalProperties: false
       required: [guestEnabled, userEnabled]
 
-  required: [title]
+  required: [darkMode, theme, title]

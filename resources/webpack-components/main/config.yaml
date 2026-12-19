@@ -8,6 +8,9 @@ config:
   title: ~
   titleIcon: ~
 
+  darkMode: auto
+  theme: ~
+
   locales: ~
   defaultLocale: ~
   detectLocaleByClientIpAddress: true

@@ -6,8 +6,7 @@ const DARK_MODE_KEY = "darkMode",
     DEVICE_DARK_MODE_KEY = "deviceDarkMode",
     THEME_KEY = "theme",
     DEFAULT_THEME = {
-        "base": config.theme.baseColor,
-        "accent": config.theme.accentColor,
+        ...config.theme,
     };
 
 export default class Theme {
@@ -84,7 +83,10 @@ export default class Theme {
             this.#reactive.theme = DEFAULT_THEME;
         }
         else {
-            this.#reactive.theme = { ...DEFAULT_THEME, ...JSON.parse( this.#reactive.theme ) };
+            this.#reactive.theme = {
+                ...DEFAULT_THEME,
+                ...JSON.parse( this.#reactive.theme ),
+            };
         }
     }
 
@@ -122,15 +124,20 @@ export default class Theme {
         return this.#reactive.theme;
     }
 
-    set theme ( { base, accent } = {} ) {
-        base ||= this.#reactive.theme.base;
-        accent ||= this.#reactive.theme.accent;
+    set theme ( theme ) {
+        if ( !theme ) return;
+
+        theme = {
+            ...this.#reactive.theme,
+            ...theme,
+        };
 
         // not changed
-        if ( base === this.#reactive.theme.base && accent === this.#reactive.theme.accent ) return;
+        if ( JSON.stringify( theme ) === JSON.stringify( this.#reactive.theme ) ) return;
 
-        this.#reactive.theme.base = base;
-        this.#reactive.theme.accent = accent;
+        for ( const [ name, value ] of Object.entries( theme ) ) {
+            this.#reactive.theme[ name ] = value;
+        }
 
         globalThis.localStorage.setItem( THEME_KEY, JSON.stringify( this.#reactive.theme ) );
 
