@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.10.17 (2026-12-19)
+
+**Other changes**:
+
+- build(deps): add vue-router peer dependency (● [f717bfc](https://github.com/corejslib/vue/commit/f717bfc); 👬 zdm)
+
+Compare with the previous release: [v7.10.16...v7.10.17](https://github.com/corejslib/vue/compare/v7.10.16...v7.10.17)
+
 ### v7.10.16 (2026-12-10)
 
 **Code refactoring**:
