@@ -2,13 +2,13 @@ import { reactive } from "vue";
 import Events from "#core/events";
 import config from "#vue/config";
 
-const DARK_MODE_KEY = "darkMode";
-const DEVICE_DARK_MODE_KEY = "deviceDarkMode";
-const THEME_KEY = "theme";
-const DEFAULT_THEME = {
-    "base": config.theme.baseColor,
-    "accent": config.theme.accentColor,
-};
+const DARK_MODE_KEY = "darkMode",
+    DEVICE_DARK_MODE_KEY = "deviceDarkMode",
+    THEME_KEY = "theme",
+    DEFAULT_THEME = {
+        "base": config.theme.baseColor,
+        "accent": config.theme.accentColor,
+    };
 
 export default class Theme {
     #app;
