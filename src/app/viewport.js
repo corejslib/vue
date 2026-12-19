@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import { createRouter, createWebHistory } from "vue-router";
 import Viewport from "@/viewport.vue";
 import mount from "#src/app/viewport/mount";
 
@@ -7,6 +8,7 @@ const DEFAULT_MOUNT_SELECTOR = "#app";
 export default class {
     #app;
     #vue;
+    #router;
 
     constructor ( app ) {
         this.#app = app;
@@ -19,6 +21,10 @@ export default class {
 
     get vue () {
         return this.#vue;
+    }
+
+    get router () {
+        return this.#router;
     }
 
     // public
@@ -41,6 +47,13 @@ export default class {
     }
 
     // protected
+    _createRouter ( routes ) {
+        return createRouter( {
+            "history": createWebHistory(),
+            routes,
+        } );
+    }
+
     _createVauApp () {
         const vue = createApp( Viewport );
 
@@ -55,6 +68,10 @@ export default class {
 
         vue.config.globalProperties.$utils = this.#app.utils;
         vue.config.globalProperties.$toast = this.#app.utils.toast;
+
+        // router
+        this.#router = this._createRouter();
+        vue.use( this.#router );
 
         vue.use( mount );
 
