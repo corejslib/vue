@@ -1,13 +1,12 @@
 import { reactive } from "vue";
 import Events from "#core/events";
+import { mergeObjects } from "#core/utils";
 import config from "#vue/config";
 
 const DARK_MODE_KEY = "darkMode",
     DEVICE_DARK_MODE_KEY = "deviceDarkMode",
     THEME_KEY = "theme",
-    DEFAULT_THEME = {
-        ...config.theme,
-    };
+    DEFAULT_THEME = mergeObjects( {}, config.theme );
 
 export default class Theme {
     #app;
@@ -127,10 +126,7 @@ export default class Theme {
     set theme ( theme ) {
         if ( !theme ) return;
 
-        theme = {
-            ...this.#reactive.theme,
-            ...theme,
-        };
+        theme = mergeObjects( {}, this.#reactive.theme, theme );
 
         // not changed
         if ( JSON.stringify( theme ) === JSON.stringify( this.#reactive.theme ) ) return;
