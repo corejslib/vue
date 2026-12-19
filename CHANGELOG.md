@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.10.18 (2026-12-19)
+
+**Other changes**:
+
+- chore: update webpack config (● [5eaa285](https://github.com/corejslib/vue/commit/5eaa285); 👬 zdm)
+
+Compare with the previous release: [v7.10.17...v7.10.18](https://github.com/corejslib/vue/compare/v7.10.17...v7.10.18)
+
 ### v7.10.17 (2026-12-19)
 
 **Other changes**:
