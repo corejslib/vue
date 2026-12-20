@@ -28,7 +28,9 @@ export default class {
     }
 
     // public
-    async init () {}
+    async init () {
+        this.#router = this._createRouter();
+    }
 
     mount ( selector ) {
         if ( this.#vue ) throw new Error( "Vue app is already mounted" );
@@ -47,10 +49,9 @@ export default class {
     }
 
     // protected
-    _createRouter ( routes ) {
+    _createRouter () {
         return createRouter( {
             "history": createWebHistory(),
-            routes,
         } );
     }
 
@@ -70,7 +71,6 @@ export default class {
         vue.config.globalProperties.$toast = this.#app.utils.toast;
 
         // router
-        this.#router = this._createRouter();
         vue.use( this.#router );
 
         vue.use( mount );

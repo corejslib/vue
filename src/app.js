@@ -3,7 +3,6 @@ import Events from "#core/events";
 import result from "#core/result";
 import Mutex from "#core/threads/mutex";
 import Uuid from "#core/uuid";
-import Telegram from "#src/app/telegram";
 import Theme from "#src/app/theme";
 import User from "#src/app/user";
 import Notifications from "#vue/app/notifications";
@@ -20,7 +19,6 @@ export default class VueApp extends Events {
     #deviceReady = false;
     #theme;
     #notifications;
-    #telegram;
     #api;
     #viewport;
     #user;
@@ -72,10 +70,6 @@ export default class VueApp extends Events {
         return this.#notifications;
     }
 
-    get telegram () {
-        return this.#telegram;
-    }
-
     get api () {
         return this.#api;
     }
@@ -115,9 +109,6 @@ export default class VueApp extends Events {
         }
 
         this._onDeviceReady();
-
-        // init telegram
-        this.#telegram = await Telegram.new( this );
 
         // init api
         if ( config.apiUrl ) {
