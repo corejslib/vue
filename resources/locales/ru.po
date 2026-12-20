@@ -1,21 +1,21 @@
 msgid ""
 msgstr ""
 "Language: ru\n"
-"PO-Revision-Date: 2026-11-23T01:08:06.947224121Z\n"
+"PO-Revision-Date: 2026-12-20T21:59:49.050283936Z\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Search-Path: /src/**\n"
 
-#: ../../src/app.js:486:45
-#: ../../src/app.js:488:59
-#: ../../src/app.js:490:69
+#: ../../src/app.js:468:45
+#: ../../src/app.js:470:59
+#: ../../src/app.js:472:69
 msgid "Authorization cancelled"
 msgstr "Авторизация отменена"
 
-#: ../../src/app.js:435:50
+#: ../../src/app.js:417:50
 msgid "Authorization provider is not supported"
 msgstr "Провайдер авторизации не поддерживается"
 
-#: ../../src/app.js:349:21
+#: ../../src/app.js:331:21
 msgid "Connection error"
 msgstr "Ошибка подключения"
 
@@ -32,18 +32,18 @@ msgstr "Push-уведомления отключены в настройках �
 msgid "Push notifications are not supported"
 msgstr "Push-уведомления не поддерживаются"
 
-#: ../../src/app.js:357:21
+#: ../../src/app.js:339:21
 msgid "Session closed"
 msgstr "Сессия закрыта"
 
-#: ../../src/app.js:348:33
+#: ../../src/app.js:330:33
 msgid "Unable to connect to the API server. Check that you have an internet connection."
 msgstr "Не удалось подключиться к серверу API. Проверьте, что у вас есть подключение к интернету."
 
-#: ../../src/app.js:439:50
+#: ../../src/app.js:421:50
 msgid "Unable to open authorization window"
 msgstr "Не удалось открыть окно авторизации"
 
-#: ../../src/app.js:356:32
+#: ../../src/app.js:338:32
 msgid "Your session was terminated on the API server."
 msgstr "Ваша сессия была завершена на сервере API."
