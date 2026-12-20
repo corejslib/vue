@@ -22,6 +22,8 @@ export default class {
     }
 
     // public
+    async init () {}
+
     mount ( selector ) {
         if ( this.#vue ) throw new Error( "Vue app is already mounted" );
 
