@@ -1,5 +1,4 @@
 import { createApp } from "vue";
-import { createRouter, createWebHistory } from "vue-router";
 import Viewport from "@/viewport.vue";
 import mount from "#src/app/viewport/mount";
 
@@ -8,7 +7,6 @@ const DEFAULT_MOUNT_SELECTOR = "#app";
 export default class {
     #app;
     #vue;
-    #router;
 
     constructor ( app ) {
         this.#app = app;
@@ -23,15 +21,7 @@ export default class {
         return this.#vue;
     }
 
-    get router () {
-        return this.#router;
-    }
-
     // public
-    async init () {
-        this.#router = this._createRouter();
-    }
-
     mount ( selector ) {
         if ( this.#vue ) throw new Error( "Vue app is already mounted" );
 
@@ -49,29 +39,18 @@ export default class {
     }
 
     // protected
-    _createRouter () {
-        return createRouter( {
-            "history": createWebHistory(),
-        } );
-    }
-
     _createVauApp () {
         const vue = createApp( Viewport );
 
         vue.config.globalProperties.$app = this.#app;
+        vue.config.globalProperties.$api = this.#app.api;
+        vue.config.globalProperties.$utils = this.#app.utils;
+        vue.config.globalProperties.$toast = this.#app.utils.toast;
 
         // locale
         vue.config.globalProperties.msgid = msgid;
         vue.config.globalProperties.l10n = l10n;
         vue.config.globalProperties.l10nt = l10nt;
-
-        vue.config.globalProperties.$api = this.#app.api;
-
-        vue.config.globalProperties.$utils = this.#app.utils;
-        vue.config.globalProperties.$toast = this.#app.utils.toast;
-
-        // router
-        vue.use( this.#router );
 
         vue.use( mount );
 
