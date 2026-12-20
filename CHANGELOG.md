@@ -1,5 +1,29 @@
 # Changelog
 
+### v7.11.0 (2026-12-20)
+
+**New features**:
+
+- \[MINOR] feat: migrating to primevue (● [35dafb7](https://github.com/corejslib/vue/commit/35dafb7), [2789b92](https://github.com/corejslib/vue/commit/2789b92), [cffcc46](https://github.com/corejslib/vue/commit/cffcc46), [06a291c](https://github.com/corejslib/vue/commit/06a291c), [75b6c89](https://github.com/corejslib/vue/commit/75b6c89); 👬 zdm)
+
+- \[MINOR] feat: support configurable dark mode and theme settings (● [c4162ba](https://github.com/corejslib/vue/commit/c4162ba); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: merge nested theme configuration correctly (● [42170b7](https://github.com/corejslib/vue/commit/42170b7); 👬 zdm)
+
+- \[PATCH] fix: update oauth callback route (● [fc86afd](https://github.com/corejslib/vue/commit/fc86afd); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: align theme constants with project style (● [3faa577](https://github.com/corejslib/vue/commit/3faa577); 👬 zdm)
+
+**Other changes**:
+
+- docs: update russian and ukrainian locale catalogs (● [4d3634d](https://github.com/corejslib/vue/commit/4d3634d); 👬 zdm)
+
+Compare with the previous release: [v7.10.18...v7.11.0](https://github.com/corejslib/vue/compare/v7.10.18...v7.11.0)
+
 ### v7.10.18 (2026-12-19)
 
 **Other changes**:
