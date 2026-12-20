@@ -362,7 +362,7 @@ export default class VueApp extends Events {
         }
 
         const oauthUrl = new URL( globalThis.location.href );
-        oauthUrl.pathname = "/oauth.html";
+        oauthUrl.pathname = "/oauth";
         oauthUrl.search = "";
         oauthUrl.hash = "";
 
