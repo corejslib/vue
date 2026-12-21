@@ -32,11 +32,11 @@ export default class {
     }
 
     mask () {
-        this.#vue?.mask();
+        this.#vue.mask();
     }
 
     unmask () {
-        this.#vue?.unmask();
+        this.#vue.unmask();
     }
 
     // protected
