@@ -3,6 +3,8 @@
 </template>
 
 <script>
+import "#src/assets/scrollbars.css";
+
 export default {
     mounted () {
         this._ready();
