@@ -1,6 +1,5 @@
 import { createApp } from "vue";
 import Viewport from "@/viewport.vue";
-import mount from "#src/app/viewport/mount";
 
 const DEFAULT_MOUNT_SELECTOR = "#app";
 
@@ -53,8 +52,6 @@ export default class {
         vue.config.globalProperties.msgid = msgid;
         vue.config.globalProperties.l10n = l10n;
         vue.config.globalProperties.l10nt = l10nt;
-
-        vue.use( mount );
 
         return vue;
     }
