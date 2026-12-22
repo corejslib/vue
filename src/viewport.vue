@@ -12,7 +12,7 @@ export default {
 
     "methods": {
         async _ready ( e ) {
-            this.$app.mask();
+            this.mask();
 
             await this.$app.initSession();
 
@@ -23,7 +23,7 @@ export default {
 
             this.ready = true;
 
-            this.$app.unmask();
+            this.unmask();
         },
 
         mask () {},
