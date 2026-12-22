@@ -1,4 +1,4 @@
-import App from "#vue/app";
+import App from "@/app";
 
 const app = await App.new();
 
