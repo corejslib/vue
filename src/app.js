@@ -30,15 +30,6 @@ export default class VueApp extends Events {
     #oauthWindow;
     #signingOut;
 
-    // static
-    static async new () {
-        const app = new this();
-
-        await app.init();
-
-        return app;
-    }
-
     // properties
     get isCordova () {
         return !!globalThis.cordova;

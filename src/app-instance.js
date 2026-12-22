@@ -1,5 +1,5 @@
 import App from "@/app";
 
-const app = await App.new();
+const app = new App();
 
 export default app;
