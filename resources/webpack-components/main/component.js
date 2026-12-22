@@ -2,6 +2,11 @@ import WebpackComponent from "@corejslib/webpack/webpack-components/web";
 
 export default class extends WebpackComponent {
 
+    // static
+    static get location () {
+        return import.meta.dirname;
+    }
+
     // properties
     get webpackResolveAlias () {
         return {
@@ -14,8 +19,7 @@ export default class extends WebpackComponent {
 
     // public
     validateEnv ( env ) {
-        const errors = super.validateEnv( env ) || this._validateEnv( env, import.meta.url );
-
+        const errors = super.validateEnv( env );
         if ( errors ) return errors;
 
         if ( env.config.defaultLocale && !env.config.locales.includes( env.config.defaultLocale ) ) {

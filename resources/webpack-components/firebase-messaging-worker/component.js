@@ -5,6 +5,11 @@ import { resolve } from "#core/utils";
 
 export default class extends WebpackComponent {
 
+    // static
+    static get location () {
+        return import.meta.dirname;
+    }
+
     // properties
     get isEnabled () {
         if ( !super.isEnabled ) return false;
@@ -29,11 +34,6 @@ export default class extends WebpackComponent {
             ...super.webpackResolveAlias,
             "#vue": "@corejslib/vue",
         };
-    }
-
-    // public
-    validateEnv ( env ) {
-        return super.validateEnv( env ) || this._validateEnv( env, import.meta.url );
     }
 
     // protected
