@@ -8,7 +8,7 @@ export default class extends WebpackComponent {
             ...super.webpackResolveAlias,
             "vue$": "vue/dist/vue.runtime.esm-bundler.js",
             "#vue": "@corejslib/vue",
-            "#app": "@corejslib/vue/app-instance",
+            "#app$": "@corejslib/vue/app-instance",
         };
     }
 
