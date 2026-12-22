@@ -1,3 +1,4 @@
+import { createRouter, createWebHistory } from "vue-router";
 import Api from "#core/api";
 import Events from "#core/events";
 import result from "#core/result";
@@ -17,6 +18,7 @@ const API_TOKEN_KEY = "apiToken";
 export default class VueApp extends Events {
     #initialized;
     #deviceReady = false;
+    #router;
     #theme;
     #notifications;
     #api;
@@ -62,6 +64,10 @@ export default class VueApp extends Events {
         return this.#viewport;
     }
 
+    get router () {
+        return this.#router;
+    }
+
     get theme () {
         return this.#theme;
     }
@@ -87,6 +93,8 @@ export default class VueApp extends Events {
         if ( this.#initialized ) throw new Error( "App is already initialized" );
 
         this.#initialized = true;
+
+        this.#router = this._createRouter();
 
         // theme
         this.#theme = new Theme( this );
@@ -301,6 +309,13 @@ export default class VueApp extends Events {
     }
 
     // protected
+    _createRouter () {
+        return createRouter( {
+            "history": createWebHistory(),
+            "routes": [],
+        } );
+    }
+
     _onDeviceReady () {
         this.#deviceReady = true;
 
@@ -342,7 +357,7 @@ export default class VueApp extends Events {
         this.mask();
     }
 
-    // NOTE return true to prevent app unload, e.returnValue = true;
+    // NOTE: return true to prevent app unload, e.returnValue = true;
     _onDeviceUnload ( e ) {}
 
     _onAuthorization () {

@@ -1,32 +1,29 @@
 <template>
-    <div/>
+    <router-view v-if="ready"/>
 </template>
 
 <script>
-import "#src/assets/scrollbars.css";
-
 export default {
-    mounted () {
-        this._ready();
+    data () {
+        return {
+            "ready": false,
+        };
     },
 
     "methods": {
-        async _ready () {
+        async _ready ( e ) {
+            this.$app.mask();
 
-            // init session
-            while ( true ) {
-                const res = await this.$app.signIn();
+            await this.$app.initSession();
 
-                // connection ok
-                if ( res.ok ) break;
+            // start router
+            this.$.appContext.app.use( this.$app.router );
 
-                // connection error
-                await this.onInitFailure();
-            }
-        },
+            await this.$router.isReady();
 
-        async onInitFailure () {
-            alert( `Server connection error. Press "OK" to try again.` );
+            this.ready = true;
+
+            this.$app.unmask();
         },
 
         mask () {},
