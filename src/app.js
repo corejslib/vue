@@ -9,7 +9,6 @@ import Theme from "#src/app/theme";
 import User from "#src/app/user";
 import Notifications from "#vue/app/notifications";
 import Settings from "#vue/app/settings";
-import Viewport from "#vue/app/viewport";
 import config from "#vue/config";
 import * as utils from "#vue/utils";
 
@@ -92,6 +91,10 @@ export default class VueApp extends Events {
 
         // notifications
         this.#notifications = new Notifications( this );
+    }
+
+    async start () {
+        const { "default": Viewport } = await import( "#vue/app/viewport" );
 
         // create viewport
         this.#viewport = new Viewport( this );
