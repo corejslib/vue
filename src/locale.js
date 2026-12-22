@@ -190,8 +190,5 @@ export default locale;
 globalThis.l10n = locale.l10n.bind( locale );
 globalThis.l10nt = locale.l10nt.bind( locale );
 
-// add "vue" translations
+// add translations
 await locale.add( language => import( /* webpackChunkName: "locales/[request]" */ `#resources/locales/${ language }.po` ) );
-
-// add app locale
-await locale.add( language => import( /* webpackChunkName: "locales/[request]" */ `@resources/locales/${ language }.po` ) );

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+import locale from "@/locale";
 import Api from "#core/api";
 import Events from "#core/events";
 import result from "#core/result";
@@ -10,7 +11,6 @@ import Notifications from "#vue/app/notifications";
 import Settings from "#vue/app/settings";
 import Viewport from "#vue/app/viewport";
 import config from "#vue/config";
-import locale from "#vue/locale";
 import * as utils from "#vue/utils";
 
 const API_TOKEN_KEY = "apiToken";
