@@ -93,8 +93,8 @@ export default class VueApp extends Events {
         this.#notifications = new Notifications( this );
     }
 
-    async start () {
-        const { "default": Viewport } = await import( "#vue/app/viewport" );
+    async start ( selector ) {
+        const { "default": Viewport } = await import( /* webpackChunkName: "viewport", webpackPreload: true */ "#vue/app/viewport" );
 
         // create viewport
         this.#viewport = new Viewport( this );
@@ -122,9 +122,7 @@ export default class VueApp extends Events {
         }
 
         this.#settings.setTitle( config.title );
-    }
 
-    mount ( selector ) {
         this.#viewport.mount( selector );
     }
 
