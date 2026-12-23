@@ -123,7 +123,7 @@ export default class VueApp extends Events {
 
         this.#settings.setTitle( config.title );
 
-        this.#viewport.mount( selector );
+        return this.#viewport.mount( selector );
     }
 
     async reload ( url ) {

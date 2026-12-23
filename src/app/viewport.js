@@ -23,10 +23,10 @@ export default class {
     // public
     async init () {}
 
-    mount ( selector ) {
+    async mount ( selector ) {
         if ( this.#vue ) throw new Error( "Vue app is already mounted" );
 
-        const vue = this._createVauApp();
+        const vue = await this._createVauApp();
 
         this.#vue = vue.mount( selector || DEFAULT_MOUNT_SELECTOR );
     }
@@ -40,7 +40,7 @@ export default class {
     }
 
     // protected
-    _createVauApp () {
+    async _createVauApp () {
         const vue = createApp( Viewport );
 
         vue.config.globalProperties.$app = this.#app;
