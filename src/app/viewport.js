@@ -1,5 +1,6 @@
 import { createApp } from "vue";
 import Viewport from "@/viewport.vue";
+import openDialog from "#src/app/viewport/open-dialog";
 
 const DEFAULT_MOUNT_SELECTOR = "#app";
 
@@ -52,6 +53,8 @@ export default class {
         vue.config.globalProperties.msgid = msgid;
         vue.config.globalProperties.l10n = l10n;
         vue.config.globalProperties.l10nt = l10nt;
+
+        vue.use( openDialog );
 
         return vue;
     }
