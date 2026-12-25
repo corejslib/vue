@@ -7,7 +7,7 @@ function isEsModule ( obj ) {
 }
 
 // $openDialog for usage outside of components
-export let mountDialog;
+export let openDialog;
 
 export default {
     install ( app, options ) {
@@ -135,6 +135,6 @@ export default {
             }
         };
 
-        mountDialog = app.config.globalProperties.$openDialog;
+        openDialog = app.config.globalProperties.$openDialog;
     },
 };
