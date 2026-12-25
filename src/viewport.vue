@@ -10,25 +10,32 @@ export default {
         };
     },
 
-    async mounted () {
-        this.mask();
-
-        await this.$app.initSession();
-
-        // start router
-        this.$.appContext.app.use( this.$app.router );
-
-        await this.$router.isReady();
-
-        this.ready = true;
-
-        this.unmask();
+    mounted () {
+        this._ready();
     },
 
     "methods": {
+
+        // public
         mask () {},
 
         unmask () {},
+
+        // protected
+        async _ready () {
+            this.mask();
+
+            await this.$app.initSession();
+
+            // start router
+            this.$.appContext.app.use( this.$app.router );
+
+            await this.$router.isReady();
+
+            this.ready = true;
+
+            this.unmask();
+        },
     },
 };
 </script>
