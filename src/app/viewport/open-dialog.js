@@ -6,7 +6,6 @@ function isEsModule ( obj ) {
     return obj.__esModule || ( hasSymbol && obj[ Symbol.toStringTag ] === "Module" );
 }
 
-// $openDialog for usage outside of components
 export let openDialog;
 
 export default {
@@ -24,7 +23,7 @@ export default {
          * instance.$waitClose(): returns promise, resolved with the result passed to $close(), undefined if the dialog was closed by other means, resolved immediately if the dialog is already closed
          * instance.ext: the related ext component, only for EXT-* root elements
          */
-        app.config.globalProperties.$openDialog = async function ( component, { appendTo, props } = {} ) {
+        openDialog = async function ( component, { appendTo, props } = {} ) {
 
             // vue3 function component
             if ( typeof component === "function" ) {
@@ -135,6 +134,6 @@ export default {
             }
         };
 
-        openDialog = app.config.globalProperties.$openDialog;
+        app.config.globalProperties.$openDialog = openDialog;
     },
 };
