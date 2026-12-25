@@ -1,5 +1,7 @@
 <template>
     <component :is="'router-view'" v-if="ready"/>
+
+    <slot v-else name="skeleton"/>
 </template>
 
 <script>
