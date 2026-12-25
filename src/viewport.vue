@@ -10,6 +10,10 @@ export default {
         };
     },
 
+    mounted () {
+        this._ready();
+    },
+
     "methods": {
         async _ready ( e ) {
             this.mask();
