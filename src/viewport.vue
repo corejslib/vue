@@ -1,5 +1,5 @@
 <template>
-    <router-view v-if="ready"/>
+    <component :is="'router-view'" v-if="ready"/>
 </template>
 
 <script>
