@@ -1,5 +1,59 @@
 # Changelog
 
+### v7.12.0 (2026-12-25)
+
+**New features**:
+
+- \[MINOR] feat: add dialog mounting plugin (● [ce47050](https://github.com/corejslib/vue/commit/ce47050); 👬 zdm)
+
+- \[MINOR] feat: add scrollbars style (● [bfc0db9](https://github.com/corejslib/vue/commit/bfc0db9); 👬 zdm)
+
+- \[MINOR] feat: add skeleton slot fallback to viewport (● [391bc52](https://github.com/corejslib/vue/commit/391bc52); 👬 zdm)
+
+- \[MINOR] feat: initialize app asynchronously (● [e70dc44](https://github.com/corejslib/vue/commit/e70dc44); 👬 zdm)
+
+- \[MINOR] feat: initialize viewport after mounting (● [a7fe689](https://github.com/corejslib/vue/commit/a7fe689); 👬 zdm)
+
+- \[MINOR] feat: migrate to vue router (● [f62af24](https://github.com/corejslib/vue/commit/f62af24), [da39b0e](https://github.com/corejslib/vue/commit/da39b0e), [7af09c8](https://github.com/corejslib/vue/commit/7af09c8); 👬 zdm)
+
+- \[MINOR] feat: migrating to primevue (● [1f71b1a](https://github.com/corejslib/vue/commit/1f71b1a); 👬 zdm)
+
+- \[MINOR] feat: mount viewport during app startup (● [7e5d028](https://github.com/corejslib/vue/commit/7e5d028); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: enable historyApiFallback by default (● [d0c841e](https://github.com/corejslib/vue/commit/d0c841e); 👬 zdm)
+
+- \[PATCH] fix: fix #app alias (● [5cfb896](https://github.com/corejslib/vue/commit/5cfb896); 👬 zdm)
+
+- \[PATCH] fix: make viewport mount async (● [79a9e43](https://github.com/corejslib/vue/commit/79a9e43); 👬 zdm)
+
+- \[PATCH] fix: remove \_ready hook (● [841e744](https://github.com/corejslib/vue/commit/841e744); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: extract dialog loading and mounting helpers (● [c1c6a2c](https://github.com/corejslib/vue/commit/c1c6a2c); 👬 zdm)
+
+- \[PATCH] refactor: refactor locale (● [df8a750](https://github.com/corejslib/vue/commit/df8a750); 👬 zdm)
+
+- \[PATCH] refactor: remove viewport mount plugin (● [25a494f](https://github.com/corejslib/vue/commit/25a494f); 👬 zdm)
+
+- \[PATCH] refactor: rename exported dialog helper to openDialog (● [6b766a1](https://github.com/corejslib/vue/commit/6b766a1); 👬 zdm)
+
+- \[PATCH] refactor: update app initialization (● [95efc4d](https://github.com/corejslib/vue/commit/95efc4d); 👬 zdm)
+
+- \[PATCH] refactor: update webpack component location handling (● [39cf9a1](https://github.com/corejslib/vue/commit/39cf9a1); 👬 zdm)
+
+- \[PATCH] refactor: use dynamic router-view component (● [147c556](https://github.com/corejslib/vue/commit/147c556); 👬 zdm)
+
+**Other changes**:
+
+- chore: update code layout (● [c4fc577](https://github.com/corejslib/vue/commit/c4fc577), [5fe6680](https://github.com/corejslib/vue/commit/5fe6680); 👬 zdm)
+
+- docs: update Russian and Ukrainian locale metadata (● [6c920ca](https://github.com/corejslib/vue/commit/6c920ca); 👬 zdm)
+
+Compare with the previous release: [v7.11.0...v7.12.0](https://github.com/corejslib/vue/compare/v7.11.0...v7.12.0)
+
 ### v7.11.0 (2026-12-20)
 
 **New features**:
