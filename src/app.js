@@ -191,7 +191,7 @@ export default class VueApp extends Events {
         this.#api.on( "sessionReload", this.reload.bind( this ) );
         this.#api.on( "accessDenied", this.#onAccessDenied.bind( this ) );
 
-        if ( this.user ) {
+        if ( this.isAuthenticated ) {
             this.#api.on( "connect", () => this.#api.call( "session/check-authentication" ) );
         }
 
