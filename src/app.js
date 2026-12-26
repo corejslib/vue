@@ -78,6 +78,10 @@ export default class VueApp extends Events {
         return this.#settings;
     }
 
+    get isAuthenticated () {
+        return Boolean( this.#user );
+    }
+
     // public
     async init () {
         if ( this.#initialized ) throw new Error( "App is already initialized" );
