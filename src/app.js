@@ -309,7 +309,6 @@ export default class VueApp extends Events {
     }
 
     // protected
-    // XXX authentication
     _createRouter () {
         const router = createRouter( {
             "history": createWebHistory(),
@@ -328,10 +327,7 @@ export default class VueApp extends Events {
 
                 // not authenticated
                 else {
-
-                    // XXX
-                    this.unmask();
-                    const authenticated = await this.utils.confirm( "Authenticate?" );
+                    const authenticated = await this._onAuthentication();
 
                     if ( authenticated ) {
                         return true;
@@ -423,7 +419,9 @@ export default class VueApp extends Events {
     // NOTE: return true to prevent app unload, e.returnValue = true;
     _onDeviceUnload ( e ) {}
 
-    _onAuthorization () {
+    async _onAuthentication () {}
+
+    async _onAuthorization () {
         return false;
     }
 
