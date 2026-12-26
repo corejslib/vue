@@ -1,5 +1,27 @@
 # Changelog
 
+### v7.13.0 (2026-12-26)
+
+**New features**:
+
+- \[MINOR] feat: add app .isAuthenticated (● [67644d4](https://github.com/corejslib/vue/commit/67644d4), [8cee273](https://github.com/corejslib/vue/commit/8cee273); 👬 zdm)
+
+**Bug fixes**:
+
+- \[PATCH] fix: fix router getter (● [5ad1143](https://github.com/corejslib/vue/commit/5ad1143); 👬 zdm)
+
+- \[PATCH] fix: fix routes (● [9af2321](https://github.com/corejslib/vue/commit/9af2321), [45b28f9](https://github.com/corejslib/vue/commit/45b28f9), [ea01ffb](https://github.com/corejslib/vue/commit/ea01ffb); 👬 zdm)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: move reload method within vue app class (● [25d020a](https://github.com/corejslib/vue/commit/25d020a); 👬 zdm)
+
+**Other changes**:
+
+- chore(metadata): update locale source references and revision dates (● [f8ef8d2](https://github.com/corejslib/vue/commit/f8ef8d2); 👬 zdm)
+
+Compare with the previous release: [v7.12.0...v7.13.0](https://github.com/corejslib/vue/compare/v7.12.0...v7.13.0)
+
 ### v7.12.0 (2026-12-25)
 
 **New features**:
