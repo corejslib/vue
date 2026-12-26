@@ -55,6 +55,10 @@ export default class VueApp extends Events {
     }
 
     get router () {
+        if ( !this.#router ) {
+            this.#router = this._createRouter();
+        }
+
         return this.#router;
     }
 
