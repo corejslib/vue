@@ -134,17 +134,6 @@ export default class VueApp extends Events {
         return this.#viewport.mount( selector );
     }
 
-    async reload ( url ) {
-        if ( url ) {
-            globalThis.location.href = new URL( url, globalThis.location.href );
-        }
-        else {
-            globalThis.location.reload();
-        }
-
-        return new Promise( resolve => {} );
-    }
-
     async initSession () {
         while ( true ) {
             const res = await this.#api.call( "session/init-session", {
@@ -196,6 +185,17 @@ export default class VueApp extends Events {
         }
 
         this.#notifications.init();
+    }
+
+    async reload ( url ) {
+        if ( url ) {
+            globalThis.location.href = new URL( url, globalThis.location.href );
+        }
+        else {
+            globalThis.location.reload();
+        }
+
+        return new Promise( resolve => {} );
     }
 
     async authorize ( options, { emailHint = true, doAuthorization = true } = {} ) {
