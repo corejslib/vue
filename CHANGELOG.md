@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.15.0 (2026-12-27)
+
+**New features**:
+
+- \[MINOR] feat: add vue webpack support (● [7b521f6](https://github.com/corejslib/vue/commit/7b521f6); 👬 zdm)
+
+Compare with the previous release: [v7.14.0...v7.15.0](https://github.com/corejslib/vue/compare/v7.14.0...v7.15.0)
+
 ### v7.14.0 (2026-12-27)
 
 **New features**:
