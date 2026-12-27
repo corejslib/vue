@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.14.0 (2026-12-27)
+
+**New features**:
+
+- \[MINOR] feat: add viewport scrollbar styles (● [fe7f70d](https://github.com/corejslib/vue/commit/fe7f70d); 👬 zdm)
+
+Compare with the previous release: [v7.13.0...v7.14.0](https://github.com/corejslib/vue/compare/v7.13.0...v7.14.0)
+
 ### v7.13.0 (2026-12-26)
 
 **New features**:
