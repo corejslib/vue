@@ -1,3 +1,4 @@
+import "#src/assets/scrollbars.css";
 import { createApp } from "vue";
 import Viewport from "@/viewport.vue";
 import openDialog from "#src/app/viewport/open-dialog";
