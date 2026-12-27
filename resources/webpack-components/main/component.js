@@ -18,18 +18,6 @@ export default class extends WebpackComponent {
         };
     }
 
-    // public
-    getDefinePluginOptions () {
-        return {
-            ...super.getDefinePluginOptions(),
-
-            // https://vuejs.org/api/compile-time-flags.html
-            "__VUE_OPTIONS_API__": "true",
-            "__VUE_PROD_DEVTOOLS__": "false",
-            "__VUE_PROD_HYDRATION_MISMATCH_DETAILS__": "false",
-        };
-    }
-
     // protected
     _validateEnv ( env ) {
         const errors = super._validateEnv( env );
@@ -74,5 +62,16 @@ export default class extends WebpackComponent {
         config.plugins.push( new VueLoaderPlugin() );
 
         return config;
+    }
+
+    _getDefinePluginOptions () {
+        return {
+            ...super._getDefinePluginOptions(),
+
+            // https://vuejs.org/api/compile-time-flags.html
+            "__VUE_OPTIONS_API__": "true",
+            "__VUE_PROD_DEVTOOLS__": "false",
+            "__VUE_PROD_HYDRATION_MISMATCH_DETAILS__": "false",
+        };
     }
 }
