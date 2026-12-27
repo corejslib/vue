@@ -1,4 +1,5 @@
 import WebpackComponent from "@corejslib/webpack/webpack-components/web";
+import { VueLoaderPlugin } from "vue-loader";
 
 export default class extends WebpackComponent {
 
@@ -18,8 +19,20 @@ export default class extends WebpackComponent {
     }
 
     // public
-    validateEnv ( env ) {
-        const errors = super.validateEnv( env );
+    getDefinePluginOptions () {
+        return {
+            ...super.getDefinePluginOptions(),
+
+            // https://vuejs.org/api/compile-time-flags.html
+            "__VUE_OPTIONS_API__": "true",
+            "__VUE_PROD_DEVTOOLS__": "false",
+            "__VUE_PROD_HYDRATION_MISMATCH_DETAILS__": "false",
+        };
+    }
+
+    // protected
+    _validateEnv ( env ) {
+        const errors = super._validateEnv( env );
         if ( errors ) return errors;
 
         if ( env.config.defaultLocale && !env.config.locales.includes( env.config.defaultLocale ) ) {
@@ -27,5 +40,39 @@ export default class extends WebpackComponent {
         }
 
         return errors;
+    }
+
+    _buildWebpackConfig () {
+        const config = super._buildWebpackConfig();
+
+        config.resolve.extensions.push( ".vue" );
+
+        config.module.rules.push(
+
+            // vue
+            {
+                "test": /\.vue$/v,
+                "use": [
+                    {
+                        "loader": "vue-loader",
+                        "options": {
+
+                            // XXX "babelParserPlugins": ["jsx", "classProperties", "decorators-legacy"],
+                            "compilerOptions": {
+                                "isCustomElement": tag => tag.startsWith( "ext-" ),
+                            },
+                        },
+                    },
+                    {
+                        "loader": "webpack-preprocessor-loader",
+                        "options": this.webpackPreprocessorOptions,
+                    },
+                ],
+            }
+        );
+
+        config.plugins.push( new VueLoaderPlugin() );
+
+        return config;
     }
 }
