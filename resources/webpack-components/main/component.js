@@ -41,7 +41,11 @@ export default class extends WebpackComponent {
             this._getVueLoaders()
         );
 
-        config.plugins.push( new VueLoaderPlugin() );
+        config.plugins.push(
+
+            // vue
+            this._getVueLoaderPlugin()
+        );
 
         return config;
     }
@@ -77,5 +81,9 @@ export default class extends WebpackComponent {
             "__VUE_PROD_DEVTOOLS__": "false",
             "__VUE_PROD_HYDRATION_MISMATCH_DETAILS__": "false",
         };
+    }
+
+    _getVueLoaderPlugin () {
+        return new VueLoaderPlugin();
     }
 }
