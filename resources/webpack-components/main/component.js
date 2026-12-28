@@ -54,15 +54,19 @@ export default class extends WebpackComponent {
         return {
             "test": /\.vue$/v,
             "use": [
-                {
-                    "loader": "vue-loader",
-                    "options": this._getVueLoaderOptions(),
-                },
+                this._getVueLoader(),
                 {
                     "loader": "webpack-preprocessor-loader",
                     "options": this.webpackPreprocessorOptions,
                 },
             ],
+        };
+    }
+
+    _getVueLoader () {
+        return {
+            "loader": "vue-loader",
+            "options": this._getVueLoaderOptions(),
         };
     }
 
