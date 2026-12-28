@@ -38,30 +38,34 @@ export default class extends WebpackComponent {
         config.module.rules.push(
 
             // vue
-            {
-                "test": /\.vue$/v,
-                "use": [
-                    {
-                        "loader": "vue-loader",
-                        "options": {
-
-                            // XXX "babelParserPlugins": ["jsx", "classProperties", "decorators-legacy"],
-                            "compilerOptions": {
-                                "isCustomElement": tag => tag.startsWith( "ext-" ),
-                            },
-                        },
-                    },
-                    {
-                        "loader": "webpack-preprocessor-loader",
-                        "options": this.webpackPreprocessorOptions,
-                    },
-                ],
-            }
+            this._getVueLoaders()
         );
 
         config.plugins.push( new VueLoaderPlugin() );
 
         return config;
+    }
+
+    _getVueLoaders () {
+        return {
+            "test": /\.vue$/v,
+            "use": [
+                {
+                    "loader": "vue-loader",
+                    "options": {
+
+                        // XXX "babelParserPlugins": ["jsx", "classProperties", "decorators-legacy"],
+                        "compilerOptions": {
+                            "isCustomElement": tag => tag.startsWith( "ext-" ),
+                        },
+                    },
+                },
+                {
+                    "loader": "webpack-preprocessor-loader",
+                    "options": this.webpackPreprocessorOptions,
+                },
+            ],
+        };
     }
 
     _getDefinePluginOptions () {
