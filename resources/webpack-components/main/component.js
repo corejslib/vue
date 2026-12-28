@@ -56,13 +56,7 @@ export default class extends WebpackComponent {
             "use": [
                 {
                     "loader": "vue-loader",
-                    "options": {
-
-                        // XXX "babelParserPlugins": ["jsx", "classProperties", "decorators-legacy"],
-                        "compilerOptions": {
-                            "isCustomElement": tag => tag.startsWith( "ext-" ),
-                        },
-                    },
+                    "options": this._getVueLoaderOptions(),
                 },
                 {
                     "loader": "webpack-preprocessor-loader",
@@ -70,6 +64,10 @@ export default class extends WebpackComponent {
                 },
             ],
         };
+    }
+
+    _getVueLoaderOptions () {
+        return {};
     }
 
     _getDefinePluginOptions () {
