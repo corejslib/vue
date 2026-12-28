@@ -85,6 +85,10 @@ export default class extends WebpackComponent {
     }
 
     _getVueLoaderPlugin () {
-        return new VueLoaderPlugin();
+        return new VueLoaderPlugin( this._getVueLoaderPluginOptions() );
+    }
+
+    _getVueLoaderPluginOptions () {
+        return {};
     }
 }
