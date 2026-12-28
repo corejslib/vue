@@ -1,5 +1,15 @@
 # Changelog
 
+### v7.15.1 (2026-12-28)
+
+**Code refactoring**:
+
+- \[PATCH] refactor: extract vue loader configuration into helper (● [cfe1302](https://github.com/corejslib/vue/commit/cfe1302); 👬 zdm)
+
+- \[PATCH] refactor: rename vue define plugin options method (● [0a56e22](https://github.com/corejslib/vue/commit/0a56e22); 👬 zdm)
+
+Compare with the previous release: [v7.15.0...v7.15.1](https://github.com/corejslib/vue/compare/v7.15.0...v7.15.1)
+
 ### v7.15.0 (2026-12-27)
 
 **New features**:
