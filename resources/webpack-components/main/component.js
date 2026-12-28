@@ -38,7 +38,7 @@ export default class extends WebpackComponent {
         config.module.rules.push(
 
             // vue
-            this._getVueLoaders()
+            this._getVueRule()
         );
 
         config.plugins.push(
@@ -50,7 +50,7 @@ export default class extends WebpackComponent {
         return config;
     }
 
-    _getVueLoaders () {
+    _getVueRule () {
         return {
             "test": /\.vue$/v,
             "use": [
