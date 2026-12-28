@@ -54,11 +54,10 @@ export default class extends WebpackComponent {
         return {
             "test": /\.vue$/v,
             "use": [
+
+                //
                 this._getVueLoader(),
-                {
-                    "loader": "webpack-preprocessor-loader",
-                    "options": this.webpackPreprocessorOptions,
-                },
+                this._getWebpackPreprocessorLoader(),
             ],
         };
     }
