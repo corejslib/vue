@@ -57,7 +57,7 @@ export default class extends WebpackComponent {
 
                 //
                 this._getVueLoader(),
-                this._getWebpackPreprocessorLoader(),
+                this._getPreprocessorLoader(),
             ],
         };
     }
