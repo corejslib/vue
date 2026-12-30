@@ -37,8 +37,8 @@ export default class extends WebpackComponent {
     }
 
     // protected
-    _init () {
-        super._init();
+    async _init () {
+        await super._init();
 
         this.sharedPreprocessorParams.firebaseMessagingWorkerEnabled = this.isEnabled;
 
