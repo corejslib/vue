@@ -30,8 +30,8 @@ export default class extends WebpackComponent {
         return errors;
     }
 
-    _buildWebpackConfig () {
-        const config = super._buildWebpackConfig();
+    async _buildWebpackConfig () {
+        const config = await super._buildWebpackConfig();
 
         config.resolve.extensions.push( ".vue" );
 
