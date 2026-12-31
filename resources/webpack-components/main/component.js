@@ -1,4 +1,5 @@
 import WebpackComponent from "@corejslib/webpack/webpack-components/web";
+import VueComponentsPlugin from "unplugin-vue-components/webpack";
 import { VueLoaderPlugin } from "vue-loader";
 
 export default class extends WebpackComponent {
@@ -89,6 +90,14 @@ export default class extends WebpackComponent {
     }
 
     _getVueLoaderPluginOptions () {
+        return {};
+    }
+
+    _getVueComponentsPlugin () {
+        return VueComponentsPlugin( this._getVueComponentsPluginOptions() );
+    }
+
+    _getVueComponentsPluginOptions () {
         return {};
     }
 }

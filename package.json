@@ -39,10 +39,12 @@
         "/resources",
         "/src"
     ],
+    "dependencies": {
+        "unplugin-vue-components": "^32.1.0"
+    },
     "peerDependencies": {
         "@corejslib/webpack": "^1.0.0",
         "@firebase/messaging": "^0.13.0",
-        "unplugin-vue-components": "^32.1.0",
         "vue": "^3.4.30",
         "vue-loader": "^17.0.0",
         "vue-router": "^5.7.6"
