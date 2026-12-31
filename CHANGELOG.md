@@ -1,5 +1,17 @@
 # Changelog
 
+### v7.16.0 (2026-12-31)
+
+**New features**:
+
+- \[MINOR] feat: add Google FedCM authentication (● [28058ab](https://github.com/corejslib/vue/commit/28058ab); 👬 zdm)
+
+**Other changes**:
+
+- chore(metadata): refresh locale source references (● [22f3edf](https://github.com/corejslib/vue/commit/22f3edf); 👬 zdm)
+
+Compare with the previous release: [v7.15.2...v7.16.0](https://github.com/corejslib/vue/compare/v7.15.2...v7.16.0)
+
 ### v7.15.2 (2026-12-31)
 
 **Bug fixes**:
