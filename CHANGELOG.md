@@ -1,5 +1,17 @@
 # Changelog
 
+### v7.17.0 (2026-12-31)
+
+**New features**:
+
+- \[MINOR] feat: add Vue components webpack plugin support (● [1bd4e2f](https://github.com/corejslib/vue/commit/1bd4e2f); 👬 zdm)
+
+**Other changes**:
+
+- build(deps): add unplugin-vue-components peer dependency (● [ab5e590](https://github.com/corejslib/vue/commit/ab5e590); 👬 zdm)
+
+Compare with the previous release: [v7.16.0...v7.17.0](https://github.com/corejslib/vue/compare/v7.16.0...v7.17.0)
+
 ### v7.16.0 (2026-12-31)
 
 **New features**:
