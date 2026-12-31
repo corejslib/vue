@@ -1,5 +1,13 @@
 # Changelog
 
+### v7.15.2 (2026-12-31)
+
+**Bug fixes**:
+
+- \[PATCH] fix: fix webpack config (● [bda481c](https://github.com/corejslib/vue/commit/bda481c), [600f9d0](https://github.com/corejslib/vue/commit/600f9d0), [c65722e](https://github.com/corejslib/vue/commit/c65722e), [a2b0093](https://github.com/corejslib/vue/commit/a2b0093), [88e7653](https://github.com/corejslib/vue/commit/88e7653), and more...; 👬 zdm)
+
+Compare with the previous release: [v7.15.1...v7.15.2](https://github.com/corejslib/vue/compare/v7.15.1...v7.15.2)
+
 ### v7.15.1 (2026-12-28)
 
 **Code refactoring**:
