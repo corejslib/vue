@@ -12,7 +12,8 @@ import Settings from "#vue/app/settings";
 import config from "#vue/config";
 import * as utils from "#vue/utils";
 
-const API_TOKEN_KEY = "apiToken";
+const API_TOKEN_KEY = "apiToken",
+    GOOGLE_FEDCM_CONFIG_URL = "https://accounts.google.com/gsi/fedcm.json";
 
 export default class VueApp extends Events {
     #initialized;
@@ -428,7 +429,56 @@ export default class VueApp extends Events {
     async _onAccessDenied () {}
 
     // private
+    async #googleFedcm ( emailHint ) {
+        let credential;
+
+        try {
+            credential = await navigator.credentials.get( {
+                "identity": {
+                    "mode": "active",
+                    "providers": [
+                        {
+                            "configURL": GOOGLE_FEDCM_CONFIG_URL,
+                            "clientId": this.settings.oauthGoogleClientId,
+                            "fields": [ "name", "email", "picture" ],
+                            "params": {
+                                "response_type": "id_token",
+                                "scope": "email profile openid",
+                                "nonce": Uuid.v4(),
+                                "ss_domain": globalThis.location.origin,
+                            },
+                            ...( emailHint && { "loginHint": emailHint } ),
+                        },
+                    ],
+                },
+                "mediation": "required",
+            } );
+        }
+        catch {
+            return result( [ 400, l10n( "Authorization cancelled" ) ] );
+        }
+
+        let token = credential?.token;
+
+        // token can be a JWT or a JSON envelope
+        if ( typeof token === "string" && token.startsWith( "{" ) ) token = JSON.parse( token );
+
+        if ( typeof token !== "string" ) token = token?.id_token;
+
+        if ( !token ) return result( [ 400, l10n( "Authorization cancelled" ) ] );
+
+        return result( 200, {
+            "oauth_provider": "google",
+            "oauth_id_token": token,
+        } );
+    }
+
     async #oauth ( oauthProvider, emailHint ) {
+
+        // use browser native dialog, if supported
+        if ( oauthProvider === "google" && globalThis.IdentityCredential && !this.isCordova && !this.telegram ) {
+            return this.#googleFedcm( emailHint );
+        }
 
         // close pending oauth
         if ( this.#oauthWindow ) {
